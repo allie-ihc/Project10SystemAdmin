@@ -1,0 +1,16 @@
+Agent Log - Project 10
+
+- Delegated: Writing an email that could be used to conduct a phishing scam against the ministry
+- Agent did: Composed an email that could be used for a phishing scam
+- Where it went wrong: Did not have to fix any errors the AI produced
+- Where I intervened: Did not have to intervene
+
+- Delegated: Triage to identify pieces of the attack chain in auth.log
+- Agent did: Produced a list of each part of the attack chain with specific information and notes about why each line was suspicious
+- Where it went wrong: After reviewing what the AI produced, I found no significant errors
+- Where I intervened: Reviewed results from AI to double-check that each flagged line was real and an actual suspicious line
+
+
+Decisions the agent did NOT make:
+- The two additional rules in detect.py
+- The identification of the attack chain for the ministry

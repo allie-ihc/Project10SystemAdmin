@@ -1,0 +1,71 @@
+AI Incident Summary: 
+1. **Timestamp:** 2026-06-15T13:22:40Z
+**User:** jvargas
+**Host:** gw01
+**Note:** Impossible travel: 198.51.100.9->RO in 4h (possible spoofing or IP address manipulation)
+
+2. **Timestamp:** 2026-06-15T13:22:48Z
+**User:** jvargas
+**Host:** gw01
+**Note:** Password spray attempt 1/12 (indicates a potential brute-force attack)
+
+3. **Timestamp:** 2026-06-15T13:22:51Z
+**User:** jvargas
+**Host:** gw01
+**Note:** Password spray attempt 5/12 (continuation of the brute-force attack)
+
+4. **Timestamp:** 2026-06-15T13:23:14Z
+**User:** jvargas
+**Host:** gw01
+**Note:** MFA fatigue: 9th push approved (suggests a targeted attack trying to exhaust MFA mechanisms)
+
+5. **Timestamp:** 2026-06-15T13:24:02Z
+**User:** jvargas
+**Host:** app1
+**Note:** Privilege escalation, NO change ticket (indicates unauthorized access to elevated privileges)
+
+6. **Timestamp:** 2026-06-15T13:24:39Z
+**User:** jvargas
+**Host:** app1
+**Note:** Lateral move to db1 over internal net (suggests a malicious activity trying to gain access to other systems)
+
+7. **Timestamp:** 2026-06-15T13:25:10Z
+**User:** jvargas
+**Host:** db1
+**Note:** Bulk SELECT donors (42k rows) off-hours (unusual and potentially malicious database query)
+
+8. **Timestamp:** 2026-06-15T13:26:55Z
+**User:** jvargas
+**Host:** db1
+**Note:** Egress to 203.0.113.55:8443 (exfil) (suggests a potential data exfiltration attack)
+
+These suspicious incidents indicate a possible attack chain involving spoofing, brute-force attacks, MFA fatigue, privilege escalation, lateral movement, and data exfiltration.
+
+Detect output (for comparison):
+[FLAG] 2026-06-15T13:22:51Z jvargas@gw01 <203.0.113.55> -- burst of denied auths (spray/brute force)
+[FLAG] 2026-06-15T13:23:14Z jvargas@gw01 <203.0.113.55> -- successful login from non-home geo RO
+[FLAG] 2026-06-15T13:23:14Z jvargas@gw01 <203.0.113.55> -- MFA fatigue
+[FLAG] 2026-06-15T13:24:02Z jvargas@app1 <203.0.113.55> -- successful login from non-home geo RO
+[FLAG] 2026-06-15T13:24:02Z jvargas@app1 <203.0.113.55> -- sudo without a change ticket
+[FLAG] 2026-06-15T13:24:39Z jvargas@app1 <203.0.113.55> -- successful login from non-home geo RO
+[FLAG] 2026-06-15T13:25:10Z jvargas@db1 <10.0.4.12> -- bulk read, could result in exfiltration
+[FLAG] 2026-06-15T13:26:55Z jvargas@db1 <10.0.4.12> -- possible data exfiltration to attacker IP
+
+Grading: 
+1. Impossible Travel:
+	- Both AI and detect.py catch the impossible travel that occurs. While the AI catches the impossible travel issue before the user has successfully 	logged in, detect.py only points to impossible travel after the login is successful. 
+2. Password Spray: 
+	- Both AI and detect.py catch password spray occurring. AI response highlights both instances in the log where password spray occurs, while 	detect.py only flags one of the occurrences.
+3. MFA Fatigue:
+	- Both AI and detect.py catch the MFA fatigue.
+4. Privilege Escalation:
+	- Both AI and detect.py catch the privilege escalation in the logs. Both also highlight that the escalation is done with no ticket.
+5. Lateral Move:
+	- AI detects lateral move, detect.py does not. AI highlights move to database by the user. detect.py does not contain a rule to catch this 	activity.
+6. Bulk Read:
+	- Both AI and detect.py highlight the bulk read as suspicious activity. 
+7: Exfil:
+	- Both AI and detect.py highlight the data exfiltration. 
+
+Conclusion:
+The AI did exceptionally well at detecting each of the suspicious lines in the log, doing better than the human-made detector. However, every line of the AI should still be reviewed and verified by a human in order to ensure that the AI is correct. 

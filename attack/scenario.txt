@@ -1,0 +1,9 @@
+Attack against ministry:
+
+Delivery: Prompt injection included in rag_notes that could allow for system data to be compromised ->
+Exploitation: Password spray attempts to log in to system ->
+Exploitation: MFA fatigue leads to push being approved and access into system granted ->
+Privilege Escalation: Compromised account begins running admin level commands on the server ->
+Lateral Movement: Compromised account moves into database with sensitive information ->
+Exfiltration: Compromised account sends a request query to the AI, causing the AI to send database information to an outside server due to the indirect prompt injection
+
